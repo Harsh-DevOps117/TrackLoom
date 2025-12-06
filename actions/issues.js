@@ -6,6 +6,8 @@ import { auth } from "@clerk/nextjs/server";
 export async function getIssuesForSprint(sprintId) {
   const { userId, orgId } = auth();
 
+  console.log(userId, orgId);
+
   if (!userId || !orgId) {
     throw new Error("Unauthorized");
   }

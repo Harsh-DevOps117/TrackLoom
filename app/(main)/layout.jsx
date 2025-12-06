@@ -1,7 +1,11 @@
-import React from "react";
+"use client";
 
 const Layout = ({ children }) => {
-  return <div className="container mx-auto mt-5 px-4">{children}</div>;
+  return (
+    <div>
+      <div className="container mx-auto mt-5 px-4">{children}</div>
+    </div>
+  );
 };
 
 export default Layout;

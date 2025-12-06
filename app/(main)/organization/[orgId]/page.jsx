@@ -1,7 +1,8 @@
-import { auth } from "@clerk/nextjs/server";
-import { redirect } from "next/navigation";
+export const dynamic = "force-dynamic";
+
 import { getOrganization } from "@/actions/organizations";
 import OrgSwitcher from "@/components/org-switcher";
+import { auth } from "@clerk/nextjs/server";
 import ProjectList from "./_components/project-list";
 import UserIssues from "./_components/user-issues";
 
@@ -10,7 +11,12 @@ export default async function OrganizationPage({ params }) {
   const { userId } = auth();
 
   if (!userId) {
-    redirect("/sign-in");
+    return (
+      <div>
+        Unauthorized Man
+        {userId !== null ? <h1>{userId}</h1> : <h1>UserId not found</h1>}
+      </div>
+    );
   }
 
   const organization = await getOrganization(orgId);
